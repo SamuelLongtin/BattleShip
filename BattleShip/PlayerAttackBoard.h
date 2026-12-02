@@ -1,5 +1,5 @@
 #pragma once
-class BoardAttackPlayer
+class PlayerAttackBoard
 {
 private:
 

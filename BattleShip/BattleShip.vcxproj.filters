@@ -30,16 +30,16 @@
     <ClCompile Include="Player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BoardAttackPlayer.cpp">
+    <ClCompile Include="PlayerAttackBoard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BoardHitPlayer.cpp">
+    <ClCompile Include="PlayerShipBoard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BoardAttackCPU.cpp">
+    <ClCompile Include="CPUAttackBoard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BoardHitCPU.cpp">
+    <ClCompile Include="CPUShipBoard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -56,19 +56,16 @@
     <ClInclude Include="Player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BoardAttack.h">
+    <ClInclude Include="PlayerAttackBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BoardAttackPlayer.h">
+    <ClInclude Include="PlayerShipBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BoardHitPlayer.h">
+    <ClInclude Include="CPUAttackBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BoardAttackCPU.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BoardHitCPU.h">
+    <ClInclude Include="CPUShipBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

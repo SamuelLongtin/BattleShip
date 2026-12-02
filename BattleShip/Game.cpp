@@ -14,6 +14,11 @@ Game::Game()
 	m_Board.ShowBoard();
 	m_Board.ShipDrawing();
 	m_Board.ShowBoard();
+	m_Board.SpawnShip(m_Player.m_ships[0]);
+
+	system("pause");
+	system("cls");
+
 
 	//m_Player.ShipPlacement();
 

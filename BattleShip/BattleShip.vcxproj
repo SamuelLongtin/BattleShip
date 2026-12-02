@@ -140,10 +140,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Board.cpp" />
-    <ClCompile Include="BoardAttackCPU.cpp" />
-    <ClCompile Include="BoardAttackPlayer.cpp" />
-    <ClCompile Include="BoardHitCPU.cpp" />
-    <ClCompile Include="BoardHitPlayer.cpp" />
+    <ClCompile Include="CPUAttackBoard.cpp" />
+    <ClCompile Include="PlayerAttackBoard.cpp" />
+    <ClCompile Include="CPUShipBoard.cpp" />
+    <ClCompile Include="PlayerShipBoard.cpp" />
     <ClCompile Include="CPU.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
@@ -151,11 +151,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
-    <ClInclude Include="BoardAttack.h" />
-    <ClInclude Include="BoardAttackCPU.h" />
-    <ClInclude Include="BoardAttackPlayer.h" />
-    <ClInclude Include="BoardHitCPU.h" />
-    <ClInclude Include="BoardHitPlayer.h" />
+    <ClInclude Include="CPUAttackBoard.h" />
+    <ClInclude Include="PlayerAttackBoard.h" />
+    <ClInclude Include="CPUShipBoard.h" />
+    <ClInclude Include="PlayerShipBoard.h" />
     <ClInclude Include="CPU.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Player.h" />
