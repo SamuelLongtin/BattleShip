@@ -8,15 +8,12 @@ class Game
 private:
 	Player m_Player;
 	CPU m_CPU;
-	Board m_Board;
-	Board m_enemyBoard;
-	Board m_CPUBoard;
-	
-
 	void GameIntroMessage();
-	void GameEnd();
-public:
+	void EndGame();
+	bool m_gameOn = false;
+	bool m_playerTurn;
 
+public:
 	Game();
 };
 

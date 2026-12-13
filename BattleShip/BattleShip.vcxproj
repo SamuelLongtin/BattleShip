@@ -140,24 +140,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Board.cpp" />
-    <ClCompile Include="CPUAttackBoard.cpp" />
-    <ClCompile Include="PlayerAttackBoard.cpp" />
-    <ClCompile Include="CPUShipBoard.cpp" />
-    <ClCompile Include="PlayerShipBoard.cpp" />
     <ClCompile Include="CPU.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Ships.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
-    <ClInclude Include="CPUAttackBoard.h" />
-    <ClInclude Include="PlayerAttackBoard.h" />
-    <ClInclude Include="CPUShipBoard.h" />
-    <ClInclude Include="PlayerShipBoard.h" />
     <ClInclude Include="CPU.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Ships.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

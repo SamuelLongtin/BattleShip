@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Game.h"
 
-void main()
+int main()
 {
 	Game game;
 }

@@ -1,15 +1,32 @@
 #pragma once
+#include <vector>
+#include "Ships.h"
 #include "Board.h"
+
+using std::vector;
 
 class CPU
 {
 private:
-	//const vector<int> m_ships = { 5, 4, 3, 3, 2 };
+	Ships m_Ships;
+	int m_randomOrientation = 0;
+	vector<vector<char>> m_previousBoard;
 
 public:
-
-	void ShipPlacement();
-	void CPUAttack();
+	Board m_DefenseBoard;
+	Board m_AttackBoard;
+	void PrintBoards();
+	void InitDefenseBoard();
+	void InitAttackBoard();
+	bool IsTargetHit(pair<int, int> index);
+	pair<int, int> AttackAt();
+	Board& AttackBoard();
+	Board& DefenseBoard();
+	int m_randIndexHor = 0;
+	int m_randIndexVer = 0;
+	int m_randAttIndexHor = 0;
+	int m_randAttIndexVer = 0;
+	int m_totalLife = 0;
 
 };
 
