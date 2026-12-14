@@ -218,11 +218,10 @@ void Board::MoveTarget(int directionHor, int directionVer, vector<vector<char>> 
 	{
 		m_board = previousBoard;
 
-		m_board[m_lastTargetPos.first + directionVer][m_lastTargetPos.second + directionHor] = 'X';
+		m_board[m_lastTargetPos.first + directionVer][m_lastTargetPos.second + directionHor] = 'H';
 
 		m_lastTargetPos.first += directionVer;
 		m_lastTargetPos.second += directionHor;
-
 	}
 }
 

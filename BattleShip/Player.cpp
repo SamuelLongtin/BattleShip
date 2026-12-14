@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "conio.h"
+#include <cstdlib>
 
 void Player::DefenseShipPlacement(int shipLength)
 {
@@ -25,7 +26,7 @@ void Player::DefenseShipPlacement(int shipLength)
                 {
                     m_DefenseBoard.MoveShip(shipLength, 1, 0, m_previousDefenseBoard);
                 }
-                if (h == 'e')
+                if (h == 'r')
                 {
                     m_DefenseBoard.RotateShip(shipLength, m_previousDefenseBoard);
                 }
@@ -49,6 +50,7 @@ void Player::AttackTargetMove()
     bool fired = false;
     while (fired == false)
     {
+
         if (_kbhit())
         {
             char h = _getch();
@@ -70,12 +72,13 @@ void Player::AttackTargetMove()
             }
             if (h == 'f')
             {
-                if (m_previousAttackBoard[m_AttackBoard.m_lastTargetPos.first][m_AttackBoard.m_lastTargetPos.second] != 'X' ||
+                if (m_previousAttackBoard[m_AttackBoard.m_lastTargetPos.first][m_AttackBoard.m_lastTargetPos.second] != 'X' &&
                     m_previousAttackBoard[m_AttackBoard.m_lastTargetPos.first][m_AttackBoard.m_lastTargetPos.second] != 'O')
                 {
                     m_firedPos = m_AttackBoard.m_lastTargetPos;
                     m_AttackBoard.m_lastTargetPos.first = 5;
                     m_AttackBoard.m_lastTargetPos.second = 5;
+                    AttackBoard().GetBoard();
                     fired = true;
                 }
             }
@@ -101,7 +104,6 @@ void Player::InitDefenseBoard()
 
         DefenseShipPlacement(m_Ships.m_shipsLength[i]);
     }
-    m_placingShips = false;
 }
 
 Board& Player::DefenseBoard()
@@ -117,7 +119,6 @@ Board& Player::AttackBoard()
 void Player::InitAttackBoard()
 {
     m_previousAttackBoard = m_AttackBoard.SpawnBoard();
-    m_AttackBoard.SpawnBoard()[m_AttackBoard.m_lastTargetPos.first][m_AttackBoard.m_lastTargetPos.second] = 'X';
 }
 
 pair<int, int> Player::AttackAt()
@@ -125,14 +126,25 @@ pair<int, int> Player::AttackAt()
     return m_firedPos;
 }
 
+void Player::AttackResults(char character)
+{
+    AttackBoard().SetCase(m_firedPos.first, m_firedPos.second, character);
+    m_previousAttackBoard = AttackBoard().GetBoard();
+}
+
 bool Player::IsTargetHit(pair<int, int> index)
 {
     if (DefenseBoard().GetBoard()[index.first][index.second] == 'S')
     {
         m_totalLife--;
+        DefenseBoard().SetCase(index.first, index.second, 'X');
         return true;
     }
-    else return false;
+    else
+    {
+        DefenseBoard().SetCase(index.first, index.second, 'O');
+        return false;
+    }
 }
 
 void Player::PrintBoards()
@@ -141,4 +153,26 @@ void Player::PrintBoards()
     m_AttackBoard.ShowBoard();
     m_AttackBoard.ShipDrawing();
     m_DefenseBoard.ShowBoard();
+}
+
+bool Player::Replay()
+{
+    bool decision = true;
+    while (decision == true)
+    {
+        if (_kbhit())
+        {
+            char h = _getch();
+            if (h == 'r')
+            {
+                decision = false;
+                return true;
+            }
+            if (h == 'q')
+            {
+                decision = false;
+                return false;
+            }
+        }
+    }
 }
