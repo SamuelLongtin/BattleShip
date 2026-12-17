@@ -10,9 +10,11 @@ private:
 	CPU m_CPU;
 
 	void GameIntroMessage();
-	void EndGame();
 	void FirstPlayer();
+	void PlayerAttack();
+	void CPUAttack();
 	void IsGameOver();
+	void EndGame();
 
 	bool m_gameOn = false;
 	bool m_playerTurn;

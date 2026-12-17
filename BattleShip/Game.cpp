@@ -23,25 +23,8 @@ Game::Game()
 	while (m_gameOn)
 	{
 		if (m_playerTurn)
-		{
-			m_Player.AttackTargetMove();
-			if (m_CPU.IsTargetHit(m_Player.AttackAt()))
-				m_Player.AttackResults('X');
-			else m_Player.AttackResults('O');
-		}
-		else
-		{
-			if (m_Player.IsTargetHit(m_CPU.AttackAt()))
-			{
-				m_CPU.m_hasHit = true;
-				m_CPU.AttackResults('X');
-			}
-			else
-			{
-				m_CPU.m_hasHit = false;
-				m_CPU.AttackResults('O');
-			}
-		}
+			PlayerAttack();
+		else CPUAttack();
 
 		IsGameOver();
 
@@ -77,6 +60,28 @@ void Game::FirstPlayer()
 	else m_playerTurn = false;
 
 	m_gameOn = true;
+}
+
+void Game::PlayerAttack()
+{
+	m_Player.AttackTargetMove();
+	if (m_CPU.IsTargetHit(m_Player.AttackAt()))
+		m_Player.AttackResults('X');
+	else m_Player.AttackResults('O');
+}
+
+void Game::CPUAttack()
+{
+	if (m_Player.IsTargetHit(m_CPU.AttackAt()))
+	{
+		m_CPU.m_hasHit = true;
+		m_CPU.AttackResults('X');
+	}
+	else
+	{
+		m_CPU.m_hasHit = false;
+		m_CPU.AttackResults('O');
+	}
 }
 
 void Game::IsGameOver()
